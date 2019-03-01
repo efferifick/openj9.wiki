@@ -16,8 +16,8 @@ touch HelloWorldOpt.{cpp, hpp}
 ```
 
 ```cpp
-#ifndef INLINER_BENEFIT_INC
-#define INLINER_BENEFIT_INC
+#ifndef HELLO_WORLD_INC
+#define HELLO_WORLD_INC
 #pragma once
 
 
