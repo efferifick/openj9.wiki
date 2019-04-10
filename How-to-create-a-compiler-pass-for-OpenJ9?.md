@@ -30,7 +30,7 @@ namespace OMR {
       public:
          HelloWorldOpt(TR::OptimizationManager *m) : TR::Optimization(m) {};
          static TR::Optimization *create (TR::OptimizationManager *m) {
-            return new (m->allocator()) InlinerBenefit(m);
+            return new (m->allocator()) HelloWorldOpt(m);
          };
          virtual bool shouldPerform();
          virtual int32_t perform();
@@ -52,7 +52,7 @@ OMR::HelloWorldOpt::shouldPerform() {
    return true;
 }
 
-bool
+int32_t
 OMR::HelloWorldOpt::perform() {
    // Say Hello world in the verbose log.
    TR_VerboseLog::vlogAcquire();
