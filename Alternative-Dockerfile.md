@@ -96,8 +96,6 @@ RUN ln -s g++ /usr/bin/c++ \
   && ln -s gcc /usr/bin/cc \
   && ln -s gcc-4.8 /usr/bin/gcc
 
-RUN useradd -ms /bin/bash developer
-
 ARG USER_ID
 ARG GROUP_ID
 
