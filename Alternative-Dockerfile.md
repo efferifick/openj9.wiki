@@ -1,4 +1,8 @@
+# Why an alternative Dockerfile?
 
+Well... while the IBM Dockerfile works well for building, it doesn't work well for developing.
+For instance, whenever we create a file inside the Docker container, in the host machine this is reflected as a file owned by root. (At least under our settings).
+Therefore, we are adding another USER here...
 
 ```Dockerfile
 # Copyright (c) 2017, 2018 IBM Corp. and others
