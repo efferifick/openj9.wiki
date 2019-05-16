@@ -56,4 +56,5 @@ build-openj9 () {
   export BUILD_CONFIG=debug
 
   make -C $TRHOME/compiler -f compiler.mk -j8
+}
 ```
