@@ -41,7 +41,7 @@ build-openj9 () {
     pushd $PWD
     cd $TRHOME
     # There are some files that are generated during the build process that are needed in a different location
-    find build -name "ut_j9jit.*" -exec cp {} runtime/compiler/env \;
+    find build -name "ut_j9jit.*" -exec cp {} compiler/env \;
     popd
   fi
 
