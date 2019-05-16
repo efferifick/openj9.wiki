@@ -28,20 +28,20 @@ export J9SRC="$TRHOME/build/linux-x86_64-normal-server-release/vm"
 # The compiler directory in the openj9 repo needs to be linked into TRHOME
 ls compiler
 if [[ $? != 0 ]] ; then
-  pushdir cwd
+  pushd cwd
   cd $TRHOME
   ln -s openj9/runtime/compiler compiler
-  popdir
+  popd
 fi
 export JIT_SRCBASE="$TRHOME"
 
 ls runtime/compiler/env/ut_j9jit.*
 if [[ $? != 0 ]] ; then
-  pushdir cwd
+  pushd cwd
   cd $TRHOME
   # There are some files that are generated during the build process that are needed in a different location
   find build -name "ut_j9jit.*" -exec cp {} runtime/compiler/env ;\
-  popdir
+  popd
 fi
 
 # Output folder for objects. One can change this to whatever one wants.
