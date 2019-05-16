@@ -106,7 +106,7 @@ RUN if [ ${USER_ID:-0} -ne 0] && [ ${GROUP_ID:-0} -ne 0 ] ; then \
   useradd -l -u ${USER_ID} -g developer developer && \
   install -d -m 0755 -o developer -g developer /home/developer \
   else \
-  useradd -ms /bin/bash developer
+  useradd -ms /bin/bash developer \
 fi
 
 USER developer
