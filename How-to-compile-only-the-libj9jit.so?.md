@@ -17,44 +17,43 @@ This guide assumes that:
 Copy the following into `~/.bash_profile`
 
 ```bash
-export TRHOME="$HOME/openj9-openjdk-jdk8"
+build-openj9 () {
+  export TRHOME="$HOME/openj9-openjdk-jdk8"
 
-# Should point to path containing OpenJ9
-export JAVA_HOME="$TRHOME/linux-x86_64-normal-server-release/images/j2sdk-image"
+  # Should point to path containing OpenJ9
+  export JAVA_HOME="$TRHOME/linux-x86_64-normal-server-release/images/j2sdk-image"
 
-# The build process produces some source files that are found here
-export J9SRC="$TRHOME/build/linux-x86_64-normal-server-release/vm"
+  # The build process produces some source files that are found here
+  export J9SRC="$TRHOME/build/linux-x86_64-normal-server-release/vm"
 
-# The compiler directory in the openj9 repo needs to be linked into $TRHOME
-cd $TRHOME
-ls compiler
-if [[ $? != 0 ]] ; then
-  pushd $PWD
+  # The compiler directory in the openj9 repo needs to be linked into $TRHOME
   cd $TRHOME
-  ln -s openj9/runtime/compiler compiler
-  popd
-fi
-export JIT_SRCBASE="$TRHOME"
+  ls compiler
+  if [[ $? != 0 ]] ; then
+    pushd $PWD
+    cd $TRHOME
+    ln -s openj9/runtime/compiler compiler
+    popd
+  fi
+  export JIT_SRCBASE="$TRHOME"
+  ls compiler/env/ut_j9jit.*
+  if [[ $? != 0 ]] ; then
+    pushd $PWD
+    cd $TRHOME
+    # There are some files that are generated during the build process that are needed in a different location
+    find build -name "ut_j9jit.*" -exec cp {} runtime/compiler/env ;\
+    popd
+  fi
 
+  # Output folder for objects. One can change this to whatever one wants.
+  export JIT_OBJBASE="$TRHOME/objs"
 
-ls compiler/env/ut_j9jit.*
-if [[ $? != 0 ]] ; then
-  pushd $PWD
-  cd $TRHOME
-  # There are some files that are generated during the build process that are needed in a different location
-  find build/linux-x86_64-normal-server-release/vm/compiler/env -name "ut_j9jit.*" -exec cp {} compiler/env \;
-  popd
-fi
+  # Output folder for libj9jit29.so. One can change this to whatever one wants.
+  export JIT_DLL_DIR="$HOME/openj9-openjdk-jdk8/objs"
 
-# Output folder for objects. One can change this to whatever one wants.
-export JIT_OBJBASE="$TRHOME/objs"
+  # Some options
+  export PLATFORM=amd64-linux64-gcc
+  export BUILD_CONFIG=debug
 
-# Output folder for libj9jit29.so. One can change this to whatever one wants.
-export JIT_DLL_DIR="$HOME/openj9-openjdk-jdk8/objs"
-
-# Some options
-export PLATFORM=amd64-linux64-gcc
-export BUILD_CONFIG=debug
-
-alias makej9="make -C $TRHOME/compiler -f compiler.mk -j8"
+  make -C $TRHOME/compiler -f compiler.mk -j8
 ```
