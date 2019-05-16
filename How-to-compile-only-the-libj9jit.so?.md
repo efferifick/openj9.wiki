@@ -36,7 +36,8 @@ if [[ $? != 0 ]] ; then
 fi
 export JIT_SRCBASE="$TRHOME"
 
-ls runtime/compiler/env/ut_j9jit.*
+
+ls compiler/env/ut_j9jit.*
 if [[ $? != 0 ]] ; then
   pushd cwd
   cd $TRHOME
