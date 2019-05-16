@@ -25,7 +25,8 @@ export JAVA_HOME="$TRHOME/linux-x86_64-normal-server-release/images/j2sdk-image"
 # The build process produces some source files that are found here
 export J9SRC="$TRHOME/build/linux-x86_64-normal-server-release/vm"
 
-# The compiler directory in the openj9 repo needs to be linked into TRHOME
+# The compiler directory in the openj9 repo needs to be linked into $TRHOME
+cd $TRHOME
 ls compiler
 if [[ $? != 0 ]] ; then
   pushd cwd
