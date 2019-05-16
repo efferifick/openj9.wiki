@@ -39,7 +39,7 @@ export JIT_SRCBASE="$TRHOME"
 
 ls compiler/env/ut_j9jit.*
 if [[ $? != 0 ]] ; then
-  pushd cwd
+  pushd $PWD
   cd $TRHOME
   # There are some files that are generated during the build process that are needed in a different location
   find build -name "ut_j9jit.*" -exec cp {} runtime/compiler/env ;\
