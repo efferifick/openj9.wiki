@@ -29,7 +29,7 @@ export J9SRC="$TRHOME/build/linux-x86_64-normal-server-release/vm"
 cd $TRHOME
 ls compiler
 if [[ $? != 0 ]] ; then
-  pushd cwd
+  pushd $PWD
   cd $TRHOME
   ln -s openj9/runtime/compiler compiler
   popd
