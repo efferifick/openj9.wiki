@@ -102,7 +102,7 @@ ARG GROUP_ID
 RUN if [ ${USER_ID:-0} -ne 0] && [ ${GROUP_ID:-0} -ne 0 ] ; then \
   groupadd -g ${GROUP_ID} developer && \
   useradd -l -u ${USER_ID} -g developer developer && \
-  install -d -m 0755 -o developer -g developer /home/developer \
+  install -d -m 0755 -o developer -g developer /home/developer; \
   else \
   useradd -ms /bin/bash developer \
 ;fi
