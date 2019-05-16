@@ -1,8 +1,16 @@
 # Why an alternative Dockerfile?
 
+WARNING: UNTESTED
+
 Well... while the IBM Dockerfile works well for building, it doesn't work well for developing.
 For instance, whenever we create a file inside the Docker container, in the host machine this is reflected as a file owned by root. (At least under our settings).
 Therefore, we are adding another USER here...
+
+and maybe run using this command:
+
+```bash
+docker build --build-arg USER_ID=`id -u $USER` --build-arg GROUP_ID=`id -g $USER` -t erick -f Dockerfile .
+```
 
 ```Dockerfile
 # Copyright (c) 2017, 2018 IBM Corp. and others
