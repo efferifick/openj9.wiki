@@ -42,7 +42,7 @@ if [[ $? != 0 ]] ; then
   pushd $PWD
   cd $TRHOME
   # There are some files that are generated during the build process that are needed in a different location
-  find build/linux-x86_64-normal-server-release/vm/compiler/env -name "ut_j9jit.*" -exec cp {} compiler/env ;\
+  find build/linux-x86_64-normal-server-release/vm/compiler/env -name "ut_j9jit.*" -exec cp {} compiler/env \;
   popd
 fi
 
