@@ -21,9 +21,20 @@ We are trying to inline a non-JSR292 method, and we are in the last round of inl
       // and stringpeepholes runs before inliner. so if the calleemethod contained
 // the pattern and it got inlined, we would never find the pattern
 * [`applyPolicyToTargets`](https://github.com/eclipse/omr/blob/0b15166a10a281b32e9e1364c4a555b3cddc772d/compiler/optimizer/Inliner.cpp#L4054) high level sieve that also checks the number of parameter slots.
-* `TR_MultipleCallTargetInliner::exceedsSizeThreshold` checks against several size heuristics.
+* [`TR_MultipleCallTargetInliner::exceedsSizeThreshold`](https://github.com/eclipse/openj9/blob/e4cd7e133fae195923aee64f15b6eaeb67e2452c/runtime/compiler/optimizer/InlinerTempForJ9.cpp#L4173) checks against several size heuristics. 
+  * polymorphic callee sizes
+  * polymorphic root size
+  *    // we need to be conservative about inlining potentially highly polymorphic interface calls for
+   // functional frameworks like scala - we limit this to hot and above
+   // if the callsite is highly polymorphic but the following conditions are meet, still inline the callee
+   // 1. the compiling method is sorching
+// 2. the callee is scorching OR queued for veryhot/scorching compile
+  * frequency heuristics
+  * reduce size if your args are consts
+  * MIN_FAN_IN_SIZE
+  *  In JIT, having low caller information is equivalent to lack of information.  We want to exclude only cases where we know we have alot of fan-in
   * `adjustFanInSizeInExceedsSizeThreshold`
 * `TR_InlinerBase::exceedsSizeThreshold` also checks other options and looks for constant arguments.
-* `inlineCallTarget` checks for IL heuristic
-* `doCorrectnessAndSizeChecksForInlineCallTarget` some lower level details for `inlineCallTarget`
+* [`inlineCallTarget`](https://github.com/eclipse/omr/blob/0b15166a10a281b32e9e1364c4a555b3cddc772d/compiler/optimizer/Inliner.cpp#L1083) inline depth
+* [`doCorrectnessAndSizeChecksForInlineCallTarget`](https://github.com/eclipse/openj9/blob/e4cd7e133fae195923aee64f15b6eaeb67e2452c/runtime/compiler/optimizer/InlinerTempForJ9.cpp#L4606) number of inlined sites, node counts, loops
 
