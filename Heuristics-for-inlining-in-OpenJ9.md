@@ -1,5 +1,5 @@
 * `getSymbolAndFindInlineTargets` contains a bunch of methods that we shouldn't inline.
-  * `supressInliningRecognizedInitialCallee`
+  * [`supressInliningRecognizedInitialCallee`](https://github.com/eclipse/openj9/blob/1d51ace0bcc1080241ca8dd9c7c1eb9806a06a0e/runtime/compiler/env/VMJ9.cpp#L2806) [Methods we don't inline due to heuristics](https://github.com/eclipse/openj9/blob/1d51ace0bcc1080241ca8dd9c7c1eb9806a06a0e/runtime/compiler/env/VMJ9.cpp#L2849)
   * `checkInlineableWithoutInitialCalleeSymbol`
   * `checkIfTargetInlineable`
     * `TR_J9VMBase::checkInlineableTarget`
