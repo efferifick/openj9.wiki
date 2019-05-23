@@ -109,6 +109,10 @@ RUN if [ ${USER_ID:-0} -ne 0] && [ ${GROUP_ID:-0} -ne 0 ] ; then \
 
 USER developer
 
+# https://stackoverflow.com/questions/18136389/using-ssh-keys-inside-docker-container
+# maybe this is useful, haven't tried it.
+# RUN  echo "    IdentityFile ~/.ssh/id_rsa" >> /etc/ssh/ssh_config
+
 # Download and setup freemarker.jar to /root/freemarker.jar
 RUN cd /home/developer \
   && wget https://sourceforge.net/projects/freemarker/files/freemarker/2.3.8/freemarker-2.3.8.tar.gz/download -O freemarker.tgz \
