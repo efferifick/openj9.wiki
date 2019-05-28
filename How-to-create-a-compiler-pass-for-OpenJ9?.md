@@ -65,6 +65,8 @@ OMR::HelloWorldOpt::perform() {
 
 Modify the files `omr/compiler/env/VerboseLog.{hpp,cpp}`.
 
+Please note that your vlog tag (i.e. `TR_Vlog_HWO` should be placed before `TR_Vlog_numTags`.)
+
 ```diff
 --- a/compiler/env/VerboseLog.hpp
 +++ b/compiler/env/VerboseLog.hpp
@@ -90,5 +92,6 @@ Modify the files `omr/compiler/env/VerboseLog.{hpp,cpp}`.
  void TR_VerboseLog::writeLine(TR_VlogTag tag, const char *format, ...)
 ```
 
-Modify `./runtime/compiler/build/files/common.mk` to build `HelloWorldOpt.cpp`
+Modify `openj9/runtime/compiler/build/files/common.mk` to build `HelloWorldOpt.cpp`
+Otherwise you just have some C++ code that is not compiled and is just hanging in there.
 This optimizations is now ready to be placed in a compilation strategy.
