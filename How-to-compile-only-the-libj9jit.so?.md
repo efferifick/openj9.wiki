@@ -58,3 +58,9 @@ build-openj9 () {
   make -C $TRHOME/compiler -f compiler.mk -j8
 }
 ```
+
+After this in your `/objs` folder you will see a `libj9jit29.so` file. You may use this jit with the OpenJ9 JVM by using the following command line flags:
+
+```
+/path/to/openj9 -XXjitdirectory=/path/to/directory/holding/the/jit ...
+```
