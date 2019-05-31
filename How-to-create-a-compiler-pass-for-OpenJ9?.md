@@ -39,7 +39,7 @@ namespace OMR {
             return "O^O Hello World Opt : ";
          };
    };
-
+}
 #endif
 ```
 
@@ -66,6 +66,7 @@ OMR::HelloWorldOpt::perform() {
 Modify the files `omr/compiler/env/VerboseLog.{hpp,cpp}`.
 
 Please note that your vlog tag (i.e. `TR_Vlog_HWO` should be placed before `TR_Vlog_numTags`.)
+and should be of the format '\n#TAGNAME:  ' , as specified [here](https://github.com/eclipse/openj9-omr/blob/master/compiler/env/VerboseLog.hpp#L32)
 
 ```diff
 --- a/compiler/env/VerboseLog.hpp
@@ -86,7 +87,7 @@ Please note that your vlog tag (i.e. `TR_Vlog_HWO` should be placed before `TR_V
     "#RECLAMATION: ",
     "#PROFILING: ",
     "#JITaaS: ",
-+   "#HelloWorldOpt: ",
++   "#HWO: ",
     };
 
  void TR_VerboseLog::writeLine(TR_VlogTag tag, const char *format, ...)
