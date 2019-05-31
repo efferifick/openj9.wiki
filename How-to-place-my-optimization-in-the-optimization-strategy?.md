@@ -11,7 +11,7 @@ There are 5 optimization levels in OpenJ9:
 
 
 
-The optimizations strategies for each optimization level can be found in the [`J9Optimizer.cpp` file](https://github.com/eclipse/openj9/blob/master/runtime/compiler/optimizer/J9Optimizer.cpp)
+The optimizations strategies for each optimization level can be found in the [`J9Optimizer.cpp` file](https://github.com/eclipse/openj9/blob/master/runtime/compiler/optimizer/J9Optimizer.cpp). Each level is actually a bit more nuanced, and warm is actually the default level for all compiles, unless a few special circumstances apply.
 
 To add your optimization, you must first create an enum in [OMROptimizations.enum](https://github.com/eclipse/omr/blob/master/compiler/optimizer/OMROptimizations.enum#L29). This enum will then be accessible as `OMR::yourenumname`.
 
