@@ -15,6 +15,11 @@ The optimizations strategies for each optimization level can be found in the [`J
 
 To add your optimization, you must first create an enum in [OMROptimizations.enum](https://github.com/eclipse/omr/blob/master/compiler/optimizer/OMROptimizations.enum#L29). This enum will then be accessible as `OMR::yourenumname`.
 
-In order for your optimization to run, you need to add your optimization to the [`_opts` array. ](https://github.com/eclipse/openj9/blob/master/runtime/compiler/optimizer/J9Optimizer.cpp#L859). Use the enum that you declared in OMROptimizations.enum and the create method of your optimization.
+In order for your optimization to run, you need to let the optimizer know about your optimization. 
+1) Include your opt by adding `#include "<path-to-your-opt's-headerfile>"` [here](https://github.com/efferifick/openj9/blob/master/runtime/compiler/optimizer/J9Optimizer.cpp#L78)
 
-Then place your optimization in one of these strategies by adding your enum to [one of the arrays](https://github.com/efferifick/openj9/blob/master/runtime/compiler/optimizer/J9Optimizer.cpp#L245)
+2) add your opt to the [`_opts` array. ](https://github.com/eclipse/openj9/blob/master/runtime/compiler/optimizer/J9Optimizer.cpp#L859). Use the enum that you declared in OMROptimizations.enum and the create method of your optimization.
+
+3) Place your optimization in one of these strategies by adding your enum to [one of the arrays](https://github.com/efferifick/openj9/blob/master/runtime/compiler/optimizer/J9Optimizer.cpp#L245)
+
+**Do not place the opt in plain warm however**, as it is [overridden](https://github.com/eclipse/openj9/blob/69e9b4f8054818b352cea0c0315b84f7a82d1e0b/runtime/compiler/optimizer/J9Optimizer.cpp#L924) by the cheapwarm strategy.
