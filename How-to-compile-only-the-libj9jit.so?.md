@@ -21,7 +21,7 @@ build-openj9 () {
   export TRHOME="$HOME/openj9-openjdk-jdk8"
 
   # Should point to path containing OpenJ9
-  export JAVA_HOME="$TRHOME/linux-x86_64-normal-server-release/images/j2sdk-image"
+  export JAVA_HOME="$TRHOME/build/linux-x86_64-normal-server-release/images/j2sdk-image"
 
   # The build process produces some source files that are found here
   export J9SRC="$TRHOME/build/linux-x86_64-normal-server-release/vm"
